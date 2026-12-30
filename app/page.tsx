@@ -1,4 +1,5 @@
-import FourierBackground from "../components/FourierBackground";
+import ComputationLab from "../components/ComputationLab";
+import Contact from "../components/Contact";
 import Workspace from '../components/Workspace';
 import { ArrowDown, ArrowUpRight, Github, Terminal } from 'lucide-react';
 export const revalidate = 3600;
@@ -31,6 +32,7 @@ export default async function Home() {
             <a href="#projects">projects</a>
             <a href="#experience">experience</a>
             <a href="#diary">diary</a>
+            <a href="#contact">contact</a>
             <a
               href="https://github.com/Satwik934"
               target="_blank"
@@ -99,7 +101,7 @@ export default async function Home() {
   
               {/* RIGHT SIDE: INTERACTIVE FOURIER LAB */}
               <div className="relative z-10 min-w-0">
-                <FourierBackground />
+                <ComputationLab />
               </div>
   
             </div>
@@ -123,6 +125,9 @@ export default async function Home() {
   
         {/* INTERACTIVE FILESYSTEM + PROJECTS + EXPERIENCE */}
         <Workspace repos={repos} />
+
+        {/* CONTACT SECTION */}
+        <Contact />
   
         {/* FOOTER */}
         <footer className="border-t border-white/10 py-10">
