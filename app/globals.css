@@ -3,3 +3,812 @@
 .site-header{height:72px;position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid #ffffff12;background:#050805aa;backdrop-filter:blur(12px)}.site-header nav a{color:#d3e4d5aa}.site-header nav a:hover{color:#61ff75}.hero{position:relative;height:min(900px,100svh);min-height:620px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0b220e 0%,#050805 60%)}.section-wrap{max-width:1120px;margin:auto;padding-left:24px;padding-right:24px}.section-kicker{display:flex;align-items:center;gap:10px;color:#61ff75;font-size:11px;letter-spacing:.13em;margin-bottom:16px}.section-heading{font-size:clamp(32px,5vw,54px);letter-spacing:-.06em;font-weight:700;line-height:1.1;margin-bottom:18px}.section-heading span{color:#61ff75}.muted{color:#8b9d8e;font-size:14px;max-width:680px;line-height:1.8}.window{background:#090e0a;border:1px solid #25472a;border-radius:14px;box-shadow:0 0 70px #41ff5a0b}.window-title{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#101811;border-bottom:1px solid #ffffff14;color:#8caa91;font-size:11px;gap:8px}.dot{height:9px;width:9px;border-radius:50%;display:block}.file-tab{display:flex;align-items:center;gap:9px;padding:10px;border-radius:7px;color:#829a85;font-size:12px;white-space:nowrap;text-align:left}.file-tab:hover,.file-tab.selected{background:#16351c;color:#61ff75}.editor-tab{display:flex;align-items:center;gap:8px;padding:12px 20px;font-size:12px;border-bottom:1px solid #ffffff12;color:#b6d6bb}.code-lines{padding:22px 20px;min-height:330px;overflow-x:auto;white-space:pre;font-size:clamp(11px,1.5vw,13px);line-height:1.9}.line-number{color:#46634a;user-select:none}.chip{border:1px solid #244c2b;color:#9ac39e;padding:7px 10px;border-radius:6px;font-size:10px}.chip:hover,.chip-active{background:#174321;color:#61ff75}.project-card{display:block;padding:25px;background:#0c130d;border:1px solid #203b24;border-radius:12px;transition:transform .25s,border-color .25s,background .25s}.project-card:hover{transform:translateY(-4px);border-color:#61ff75;background:#101d12}.cursor-blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor-blink{animation:none}.project-card:hover{transform:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .code-editor{display:block;width:100%;min-height:330px;resize:vertical;background:#070d08;color:#61ff75;padding:22px 20px;font:inherit;font-size:13px;line-height:1.9;outline:1px solid #2d6536;white-space:pre;tab-size:4}
+
+
+/* ==========================================
+   SATWIK OS — CELESTIAL THEME ENGINE
+   ========================================== */
+
+   :root {
+    color-scheme: light;
+  
+    --acid: 8 124 85;
+    --night: 248 250 252;
+    --foreground: 23 43 36;
+    --surface: 255 255 255;
+  
+    --page-bg: #f8fafc;
+    --page-text: #172b24;
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-hover: #edf8f2;
+    --card-border: #c4dbcf;
+    --muted-text: #536b60;
+    --window-bg: #ffffff;
+    --window-title: #edf5f0;
+    --header-bg: rgba(255, 255, 255, 0.78);
+    --selected-bg: #dcefe4;
+    --star-color: #79a99a;
+    --meteor-color: #438e76;
+    --meteor-glow: #81bfa8;
+  }
+  
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  
+    --acid: 97 255 117;
+    --night: 3 9 16;
+    --foreground: 231 246 232;
+    --surface: 5 8 5;
+  
+    --page-bg: #030910;
+    --page-text: #e7f6e8;
+    --card-bg: rgba(12, 19, 13, 0.9);
+    --card-hover: #101d12;
+    --card-border: #25472a;
+    --muted-text: #8b9d8e;
+    --window-bg: #090e0a;
+    --window-title: #101811;
+    --header-bg: rgba(3, 9, 16, 0.8);
+    --selected-bg: #16351c;
+    --star-color: #c5e2ff;
+    --meteor-color: #e5faff;
+    --meteor-glow: #8acaff;
+  }
+  
+  
+  /* ==========================================
+     GLOBAL THEME OVERRIDES
+     ========================================== */
+  
+  body {
+    background: var(--page-bg);
+    color: var(--page-text);
+    transition: background-color 0.4s, color 0.4s;
+  }
+  
+  main {
+    position: relative;
+    isolation: isolate;
+  }
+  
+  ::selection {
+    background: rgb(var(--acid));
+    color: var(--page-bg);
+  }
+  
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline-color: rgb(var(--acid));
+  }
+  
+  .site-header {
+    background: var(--header-bg);
+    border-bottom-color: var(--card-border);
+  }
+  
+  .site-header nav a {
+    color: var(--muted-text);
+  }
+  
+  .site-header nav a:hover {
+    color: rgb(var(--acid));
+  }
+  
+  .section-kicker,
+  .section-heading span {
+    color: rgb(var(--acid));
+  }
+  
+  .muted {
+    color: var(--muted-text);
+  }
+  
+  .window {
+    background: var(--window-bg);
+    border-color: var(--card-border);
+    box-shadow: 0 12px 50px rgba(50, 100, 80, 0.08);
+  }
+  
+  .window-title {
+    background: var(--window-title);
+    color: var(--muted-text);
+    border-bottom-color: var(--card-border);
+  }
+  
+  .file-tab {
+    color: var(--muted-text);
+  }
+  
+  .file-tab:hover,
+  .file-tab.selected {
+    background: var(--selected-bg);
+    color: rgb(var(--acid));
+  }
+  
+  .editor-tab {
+    color: var(--page-text);
+    border-bottom-color: var(--card-border);
+  }
+  
+  .line-number {
+    color: var(--muted-text);
+    opacity: 0.75;
+  }
+  
+  .code-editor {
+    background: var(--window-bg);
+    color: rgb(var(--acid));
+    outline-color: var(--card-border);
+  }
+  
+  .chip {
+    border-color: var(--card-border);
+    color: var(--muted-text);
+  }
+  
+  .chip:hover,
+  .chip-active {
+    background: var(--selected-bg);
+    color: rgb(var(--acid));
+  }
+  
+  .project-card {
+    background: var(--card-bg);
+    border-color: var(--card-border);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 25px rgba(50, 100, 80, 0.05);
+  }
+  
+  .project-card:hover {
+    background: var(--card-hover);
+    border-color: rgb(var(--acid));
+  }
+  
+  
+  /* ==========================================
+     THEME TOGGLE
+     ========================================== */
+  
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 9px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: rgb(var(--acid));
+    font-size: 11px;
+    cursor: pointer;
+  }
+  
+  .theme-toggle:hover {
+    background: var(--selected-bg);
+    border-color: rgb(var(--acid));
+  }
+  
+  
+  /* ==========================================
+     CELESTIAL BACKGROUND
+     ========================================== */
+  
+  .celestial-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--page-bg);
+  }
+  
+  .celestial-nebula {
+    position: absolute;
+    inset: 0;
+  
+    background:
+      radial-gradient(
+        ellipse at 80% 15%,
+        rgba(120, 160, 210, 0.18),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 15% 80%,
+        rgba(80, 180, 130, 0.09),
+        transparent 50%
+      );
+  }
+  
+  
+  /* ==========================================
+     LARGE GLOWING MOON
+     ========================================== */
+  
+  .celestial-moon {
+    position: absolute;
+    top: 95px;
+    right: 7%;
+  
+    width: clamp(140px, 20vw, 290px);
+    aspect-ratio: 1;
+  
+    border-radius: 50%;
+  
+    background:
+      radial-gradient(
+        circle at 32% 28%,
+        #ffffff 0%,
+        #e7edf1 35%,
+        #c4d0d9 70%,
+        #93a5b3 100%
+      );
+  
+    box-shadow:
+      0 0 60px rgba(150, 180, 210, 0.5),
+      0 0 130px rgba(150, 180, 210, 0.2),
+      inset -20px -15px 40px rgba(80, 100, 120, 0.2);
+  
+    opacity: 0.85;
+    animation: moon-float 12s ease-in-out infinite;
+  }
+  
+  [data-theme="dark"] .celestial-moon {
+    box-shadow:
+      0 0 70px rgba(180, 210, 255, 0.4),
+      0 0 160px rgba(100, 150, 220, 0.2),
+      inset -20px -15px 40px rgba(80, 100, 120, 0.3);
+  }
+  
+  .moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(100, 120, 140, 0.12);
+    box-shadow:
+      inset 3px 3px 8px rgba(80, 100, 120, 0.12);
+  }
+  
+  .crater-one {
+    width: 28%;
+    height: 28%;
+    top: 20%;
+    left: 17%;
+  }
+  
+  .crater-two {
+    width: 18%;
+    height: 18%;
+    top: 55%;
+    left: 60%;
+  }
+  
+  .crater-three {
+    width: 13%;
+    height: 13%;
+    top: 68%;
+    left: 28%;
+  }
+  
+  .crater-four {
+    width: 15%;
+    height: 15%;
+    top: 23%;
+    left: 65%;
+  }
+  
+  .crater-five {
+    width: 9%;
+    height: 9%;
+    top: 48%;
+    left: 35%;
+  }
+  
+  @keyframes moon-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+  
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  
+  
+  /* ==========================================
+     TWINKLING STARS
+     ========================================== */
+  
+  .celestial-star {
+    position: absolute;
+    background: var(--star-color);
+  
+    clip-path: polygon(
+      50% 0%,
+      62% 38%,
+      100% 50%,
+      62% 62%,
+      50% 100%,
+      38% 62%,
+      0% 50%,
+      38% 38%
+    );
+  
+    animation: celestial-twinkle 4s ease-in-out infinite;
+  }
+  
+  @keyframes celestial-twinkle {
+    0%, 100% {
+      opacity: 0.15;
+      transform: scale(0.8);
+    }
+  
+    50% {
+      opacity: 0.85;
+      transform: scale(1.3);
+    }
+  }
+  
+  
+  /* ==========================================
+     BIG SHOOTING STARS — RIGHT TO LEFT
+     ========================================== */
+  
+  .shooting-star {
+    position: absolute;
+    height: 3px;
+  
+    background: linear-gradient(
+      90deg,
+      var(--meteor-color),
+      transparent
+    );
+  
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--meteor-glow);
+  
+    opacity: 0;
+    animation: shooting-star-fall linear infinite;
+  }
+  
+  .shooting-star::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: -9px;
+  
+    width: 21px;
+    height: 21px;
+  
+    background: var(--meteor-color);
+  
+    clip-path: polygon(
+      50% 0%,
+      62% 38%,
+      100% 50%,
+      62% 62%,
+      50% 100%,
+      38% 62%,
+      0% 50%,
+      38% 38%
+    );
+  }
+  
+  @keyframes shooting-star-fall {
+    0% {
+      transform:
+        translate(35vw, -20vh)
+        rotate(-28deg);
+      opacity: 0;
+    }
+  
+    15% {
+      opacity: 0.9;
+    }
+  
+    75% {
+      opacity: 0.7;
+    }
+  
+    100% {
+      transform:
+        translate(-120vw, 62vh)
+        rotate(-28deg);
+      opacity: 0;
+    }
+  }
+  
+  
+  /* ==========================================
+     LIGHT MODE — LABS AND CODE EDITOR
+     ========================================== */
+  
+  [data-theme="light"] .lab-panel {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: var(--card-border);
+    box-shadow: 0 8px 40px rgba(50, 100, 80, 0.08);
+  }
+  
+  [data-theme="light"] .lab-panel [class*="text-green-"] {
+    color: #087c55;
+  }
+  
+  [data-theme="light"] .lab-panel [class*="border-green-"] {
+    border-color: #b9d6c7;
+  }
+  
+  [data-theme="light"] .lab-panel [class*="bg-green-"] {
+    background-color: #e2f2e9;
+  }
+  
+  [data-theme="light"] .lab-panel [class*="text-gray-"] {
+    color: #536b60;
+  }
+  
+  [data-theme="light"] .code-lines .text-\[\#a8e8b2\] {
+    color: #26734d;
+  }
+  
+  [data-theme="light"] .code-lines .text-\[\#7e967f\] {
+    color: #65786d;
+  }
+  
+  [data-theme="light"] .project-card [class*="bg-green-950"] {
+    background-color: #edf7f0;
+  }
+  
+  [data-theme="light"] .project-card .text-green-400 {
+    color: #087c55;
+  }
+  
+  
+  /* ==========================================
+     MOBILE OPTIMIZATION
+     ========================================== */
+  
+  @media (max-width: 767px) {
+    .site-header {
+      height: auto;
+      min-height: 72px;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+    }
+  
+    .site-header nav {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  
+    .celestial-moon {
+      top: 145px;
+      right: 5%;
+      width: 130px;
+      opacity: 0.6;
+    }
+  
+    .shooting-star {
+      max-width: 140px;
+    }
+  
+    .shooting-star::before {
+      width: 15px;
+      height: 15px;
+      top: -6px;
+    }
+  
+    .shooting-star:nth-of-type(even) {
+      display: none;
+    }
+  
+    .celestial-star:nth-of-type(3n) {
+      display: none;
+    }
+  }
+  
+  
+  /* ==========================================
+     ACCESSIBILITY
+     ========================================== */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .shooting-star {
+      display: none;
+    }
+  
+    .celestial-star,
+    .celestial-moon {
+      animation: none;
+    }
+  
+    .celestial-star {
+      opacity: 0.4;
+    }
+  
+    body {
+      transition: none;
+    }
+  }
+/* ==========================================
+   COLOURFUL STARS — LIGHT MODE ONLY
+   ========================================== */
+
+   [data-theme="light"] .shooting-star:nth-child(5n + 1),
+   [data-theme="light"] .celestial-star:nth-child(5n + 1) {
+     --meteor-color: #8b5cf6;
+     --meteor-glow: #a78bfa;
+     --star-color: #8b5cf6;
+   }
+   
+   [data-theme="light"] .shooting-star:nth-child(5n + 2),
+   [data-theme="light"] .celestial-star:nth-child(5n + 2) {
+     --meteor-color: #ec4899;
+     --meteor-glow: #f9a8d4;
+     --star-color: #ec4899;
+   }
+   
+   [data-theme="light"] .shooting-star:nth-child(5n + 3),
+   [data-theme="light"] .celestial-star:nth-child(5n + 3) {
+     --meteor-color: #0284c7;
+     --meteor-glow: #38bdf8;
+     --star-color: #0284c7;
+   }
+   
+   [data-theme="light"] .shooting-star:nth-child(5n + 4),
+   [data-theme="light"] .celestial-star:nth-child(5n + 4) {
+     --meteor-color: #d97706;
+     --meteor-glow: #fbbf24;
+     --star-color: #d97706;
+   }
+   
+   [data-theme="light"] .shooting-star:nth-child(5n),
+   [data-theme="light"] .celestial-star:nth-child(5n) {
+     --meteor-color: #059669;
+     --meteor-glow: #34d399;
+     --star-color: #059669;
+   }
+   
+   /* Make light-mode shooting stars more visible */
+   
+   [data-theme="light"] .shooting-star {
+     height: 4px;
+     box-shadow: 0 0 12px var(--meteor-glow);
+   }
+   
+   [data-theme="light"] .shooting-star::before {
+     width: 25px;
+     height: 25px;
+     top: -10px;
+     left: -12px;
+   }
+   
+   /* Keep stars proportional on mobile */
+   
+   @media (max-width: 767px) {
+     [data-theme="light"] .shooting-star::before {
+       width: 18px;
+       height: 18px;
+       top: -7px;
+       left: -9px;
+     }
+   }
+   .theme-toggle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+/* CELESTIAL PERFORMANCE OPTIMIZATION */
+
+.celestial-moon {
+    animation: none;
+    box-shadow:
+      0 0 40px rgba(150, 180, 210, 0.25);
+  }
+  
+  [data-theme="dark"] .celestial-moon {
+    box-shadow:
+      0 0 40px rgba(180, 210, 255, 0.25);
+  }
+  
+  .celestial-star {
+    animation: none;
+    opacity: 0.65;
+  }
+  
+  .shooting-star {
+    will-change: transform, opacity;
+    box-shadow: none;
+  }
+  
+  [data-theme="light"] .shooting-star {
+    box-shadow: none;
+  }
+  
+  .project-card {
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  
+  .site-header {
+    backdrop-filter: none;
+  }
+  
+  #home .backdrop-blur,
+  #home .backdrop-blur-sm {
+    backdrop-filter: none;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+/* FULL WEBSITE CELESTIAL BACKGROUND */
+
+.celestial-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  main {
+    position: relative;
+    isolation: isolate;
+  }
+  
+  #home {
+    background: transparent;
+  }
+  /* MINIMAL LIGHTBULB THEME TOGGLE */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+  }
+  
+  .theme-toggle:hover {
+    background: transparent;
+    transform: scale(1.15);
+  }
+  
+  [data-theme="light"] .theme-toggle {
+    color: #d97706;
+  }
+  
+  [data-theme="dark"] .theme-toggle {
+    color: #61ff75;
+  }
+/* ==========================================
+   LIGHT MODE — IMPROVED TEXT CONTRAST
+   ========================================== */
+
+   [data-theme="light"] {
+    --acid: 5 105 65;
+    --foreground: 20 35 28;
+    --muted-text: #46564d;
+  }
+  
+  /* Darker green text */
+  [data-theme="light"] [class*="text-green-"] {
+    color: #166534;
+  }
+  
+  /* Darker secondary text */
+  [data-theme="light"] [class*="text-white/"],
+  [data-theme="light"] [class*="text-gray-"] {
+    color: #46564d;
+  }
+  
+  /* Computation lab panels */
+  [data-theme="light"] .lab-panel {
+    background: #ffffff;
+    color: #172b24;
+    border-color: #b5d1c1;
+  }
+  
+  /* Simulation buttons and dropdowns */
+  [data-theme="light"] .lab-panel button,
+  [data-theme="light"] .lab-panel select,
+  [data-theme="light"] .lab-panel input {
+    color: #166534;
+  }
+  
+  /* Active and hovered buttons */
+  [data-theme="light"] .lab-panel button:hover {
+    background-color: #dcefe4;
+    color: #064e3b;
+  }
+  
+  /* Computation lab tabs */
+  [data-theme="light"] #home button[class*="bg-green-"] {
+    background-color: #dcefe4;
+    color: #064e3b;
+  }
+  
+  /* Navigation links */
+  [data-theme="light"] .site-header nav a {
+    color: #37473e;
+  }
+  
+  /* Paragraph readability */
+  [data-theme="light"] .muted {
+    color: #46564d;
+  }
+/* LIGHT MODE — SIMULATION PANEL FIX */
+
+[data-theme="light"] .lab-panel {
+    background: #ffffff !important;
+    color: #172b24;
+    border-color: #b5d1c1;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+  
+  /* Fourier canvas and Automata diagram */
+  
+  [data-theme="light"] .lab-panel canvas,
+  [data-theme="light"] .lab-panel .bg-black\/40 {
+    background: #f0f7f3 !important;
+  }
+  
+  /* Input fields and dropdowns */
+  
+  [data-theme="light"] .lab-panel input:not([type="range"]),
+  [data-theme="light"] .lab-panel select {
+    background: #f8faf9 !important;
+    color: #14532d;
+    border-color: #b5d1c1;
+  }
+  
+  /* Darker Automata diagram arrows */
+  
+  [data-theme="light"] .lab-panel svg [stroke="#4ade80"] {
+    stroke: #15803d;
+  }
+  
+  [data-theme="light"] .lab-panel svg [fill="#4ade80"] {
+    fill: #15803d;
+  }
+  
+  /* State circles */
+  
+  [data-theme="light"] .lab-panel svg circle[fill="#030803"] {
+    fill: #ffffff;
+  }
+  
+  [data-theme="light"] .lab-panel svg circle[fill="#14532d"] {
+    fill: #bbf7d0;
+  }
+  
+  /* State labels */
+  
+  [data-theme="light"] .lab-panel svg text {
+    fill: #14532d;
+  }
+  
+  /* Remove excessive glow from state circles */
+  
+  [data-theme="light"] .lab-panel svg circle {
+    filter: none !important;
+  }

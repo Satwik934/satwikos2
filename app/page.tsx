@@ -1,4 +1,6 @@
 import ComputationLab from "../components/ComputationLab";
+import CelestialBackground from "../components/CelestialBackground";
+import ThemeToggle from "../components/ThemeToggle";
 import Contact from "../components/Contact";
 import Workspace from '../components/Workspace';
 import { ArrowDown, ArrowUpRight, Github, Terminal } from 'lucide-react';
@@ -11,6 +13,7 @@ export default async function Home() {
   
     return (
       <main>
+        <CelestialBackground />
         {/* NAVIGATION */}
         <header className="site-header">
           <a
@@ -41,6 +44,7 @@ export default async function Home() {
             >
               github ↗
             </a>
+            <ThemeToggle />
           </nav>
         </header>
   
@@ -51,8 +55,8 @@ export default async function Home() {
         >
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_70%_40%,rgba(34,197,94,0.08),transparent_60%)]" />
   
-          <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 py-28 sm:px-8">
-            <div className="grid w-full items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-start px-5 pt-40 pb-24 sm:px-8 lg:pt-44">
+          <div className="grid w-full items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
   
               {/* LEFT SIDE: ORIGINAL INTRODUCTION */}
               <div className="relative z-10">

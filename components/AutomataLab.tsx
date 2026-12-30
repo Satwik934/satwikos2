@@ -139,8 +139,7 @@ export default function AutomataLab() {
   );
 
   return (
-    <div className="w-full rounded-xl border border-green-900/70 bg-[#030803]/95 p-4 font-mono shadow-[0_0_50px_rgba(34,197,94,0.08)]">
-
+    <div className="lab-panel w-full rounded-xl border border-green-900/70 bg-[#030803]/95 p-4 font-mono shadow-[0_0_50px_rgba(34,197,94,0.08)]">
       {/* HEADER */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <div>
