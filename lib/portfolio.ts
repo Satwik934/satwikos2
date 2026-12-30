@@ -46,32 +46,56 @@ export const featuredProjects = [
 
 
 
-export const experience = {
-  company: "University of Toronto",
-  role: "CHASS · Co-op Internship",
-  duration: "8 months",
-  highlights: [
-    {
-      title: "ETL Automation",
-      description:
-        "Built Python and Shell pipelines to process Statistics Canada datasets into MySQL and PostgreSQL.",
-    },
-    {
-      title: "Web Modernization",
-      description:
-        "Modernized 5 CHASS web applications using React, Vue.js, JavaScript, HTML, and CSS.",
-    },
-    {
-      title: "Technical Troubleshooting",
-      description:
-        "Resolved 25+ issues involving Linux, Apache, databases, and Python/Perl scripts.",
-    },
-    {
-      title: "Testing & QA",
-      description:
-        "Performed regression testing, documented 15+ defects in Jira, and verified fixes.",
-    },
-  ],
-};
+export const experience = [
+  {
+    company: "Ontario Public Service (OPS)",
+    role: "Incoming Database Administrator · Co-op",
+    duration: "Upcoming",
+    highlights: [
+      {
+        title: "GovTechON Co-op Program",
+        description:
+          "Selected for the GovTechON Co-op Program to support database administration and government technology initiatives.",
+      },
+      {
+        title: "Database Development",
+        description:
+          "Expected to support SQL development and database performance monitoring.",
+      },
+      {
+        title: "Data Migration & Automation",
+        description:
+          "Anticipated responsibilities include data migration and database maintenance automation.",
+      },
+    ],
+  },
+  {
+    company: "University of Toronto",
+    role: "CHASS · Co-op Internship",
+    duration: "8 months",
+    highlights: [
+      {
+        title: "ETL Automation",
+        description:
+          "Built Python and Shell pipelines to process Statistics Canada datasets into MySQL and PostgreSQL.",
+      },
+      {
+        title: "Web Modernization",
+        description:
+          "Modernized 5 CHASS web applications using React, Vue.js, JavaScript, HTML, and CSS.",
+      },
+      {
+        title: "Technical Troubleshooting",
+        description:
+          "Resolved 25+ issues involving Linux, Apache, databases, and Python/Perl scripts.",
+      },
+      {
+        title: "Testing & QA",
+        description:
+          "Performed regression testing, documented 15+ defects in Jira, and verified fixes.",
+      },
+    ],
+  },
+];
 
 
