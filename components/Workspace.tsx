@@ -211,6 +211,7 @@ export default function Workspace({repos}:{repos:Repo[]}){
 </div>
 
 
+
 <div id="experience" className="pt-24">
   <div className="section-kicker">
     <TerminalSquare size={15} />
@@ -218,54 +219,110 @@ export default function Workspace({repos}:{repos:Repo[]}){
   </div>
 
   <h2 className="section-heading">
-    Where I've <span>worked.</span>
+    Professional <span>experience.</span>
   </h2>
 
-  <div className="project-card border-l-2 border-l-acid">
-    {/* Company and Duration */}
-    <div className="flex flex-wrap justify-between gap-3">
-      <div>
-        <h3 className="text-xl font-bold">
-          {experience.company}
-        </h3>
+  <div className="space-y-6">
+    {experience.map((exp) => (
+      <div
+        key={exp.company}
+        className="project-card border-l-2 border-l-acid"
+      >
+        {/* Company and Duration */}
+        <div className="flex flex-wrap justify-between gap-3">
+          <div>
+            <h3 className="text-xl font-bold">
+              {exp.company}
+            </h3>
 
-        <p className="text-acid text-sm mt-2">
-          {experience.role}
-        </p>
-      </div>
-
-      <span className="chip h-fit">
-        {experience.duration}
-      </span>
-    </div>
-
-    {/* Work Achievements */}
-    <div className="grid md:grid-cols-2 gap-4 mt-8">
-      {experience.highlights.map((item, index) => (
-        <div
-          key={item.title}
-          className="rounded-lg border border-green-900/60
-                     bg-black/30 p-5 transition-all
-                     duration-300 hover:border-green-400
-                     hover:bg-green-950/20"
-        >
-          <div className="text-acid text-xs mb-3">
-            ACHIEVEMENT_0{index + 1}
+            <p className="text-acid text-sm mt-2">
+              {exp.role}
+            </p>
           </div>
 
-          <h4 className="text-lg font-bold text-white mb-3">
-            {item.title}
-          </h4>
-
-          <p className="text-sm text-white/55 leading-relaxed">
-            {item.description}
-          </p>
+          <span className="chip h-fit">
+            {exp.duration}
+          </span>
         </div>
-      ))}
-    </div>
+
+        {/* Work Achievements */}
+        <div className="grid md:grid-cols-2 gap-4 mt-8">
+          {exp.highlights.map((item, index) => (
+            <div
+              key={item.title}
+              className="rounded-lg border border-green-900/60
+                         bg-black/30 p-5 transition-all
+                         duration-300 hover:border-green-400
+                         hover:bg-green-950/20"
+            >
+              <div className="text-acid text-xs mb-3">
+                {exp.duration === "Upcoming"
+                  ? "EXPECTED_ROLE"
+                  : "ACHIEVEMENT"}_0{index + 1}
+              </div>
+
+              <h4 className="text-lg font-bold text-white mb-3">
+                {item.title}
+              </h4>
+
+              <p className="text-sm text-white/55 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 </div>
 
- <div id="diary" className="pt-24"><div className="section-kicker"><BookOpen size={15}/> 03 / DEV LOGS</div><h2 className="section-heading">The developer <span>diary.</span></h2><p className="muted mb-8">My Sample Diary and goals.</p><div className="grid md:grid-cols-3 gap-4">{entries.map((d,i)=><button key={i} onClick={()=>{setActive('diary.md');setEntry(i);document.getElementById('workspace')?.scrollIntoView({behavior:'smooth'});}} className="project-card text-left"><span className="text-acid text-xs">{d.date}</span><h3 className="text-lg mt-4 font-semibold">{d.title}</h3><p className="text-white/50 text-sm mt-3 line-clamp-3">{d.content}</p><span className="text-acid text-xs inline-block mt-5">OPEN ENTRY ↗</span></button>)}</div></div>
- </section>;
+{/* Developer Diary */}
+<div id="diary" className="pt-24">
+  <div className="section-kicker">
+    <BookOpen size={15} />
+    04 / DEV LOGS
+  </div>
+
+  <h2 className="section-heading">
+    The developer <span>diary.</span>
+  </h2>
+
+  <p className="muted mb-8">
+    My Sample Diary and goals.
+  </p>
+
+  <div className="grid md:grid-cols-3 gap-4">
+    {entries.map((d, i) => (
+      <button
+        key={i}
+        onClick={() => {
+          setActive("diary.md");
+          setEntry(i);
+          document
+            .getElementById("workspace")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }}
+        className="project-card text-left"
+      >
+        <span className="text-acid text-xs">
+          {d.date}
+        </span>
+
+        <h3 className="text-lg mt-4 font-semibold">
+          {d.title}
+        </h3>
+
+        <p className="text-white/50 text-sm mt-3 line-clamp-3">
+          {d.content}
+        </p>
+
+        <span className="text-acid text-xs inline-block mt-5">
+          OPEN ENTRY ↗
+        </span>
+      </button>
+    ))}
+  </div>
+</div>
+
+</section>;
 }
